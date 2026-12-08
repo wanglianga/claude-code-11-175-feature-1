@@ -9,7 +9,12 @@ import process from "node:process";
 
 // 优先本地依赖，其次容器预装的全局 Playwright（NODE_PATH 由 run.sh 注入）。
 const require = createRequire(import.meta.url);
-const { chromium } = require("playwright");
+let chromium;
+try {
+  ({ chromium } = require("playwright"));
+} catch {
+  ({ chromium } = require("/opt/node-22/lib/node_modules/playwright"));
+}
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const RECORDS = path.join(ROOT, "records");

@@ -1,0 +1,16 @@
+S41 共享服务交接 · 乙实际送出的正式答复（服务端 records/handover/actual-reply.json 同源）
+================================================================
+From: 共享服务箱 <service@example.test>
+To: 客户箱 <customer@example.test>
+Subject: Re: S41 补寄清单
+Message-ID: <s41-r1-1796769603858455990@service.example.test>
+X-Handler（回执经办人）: 客服乙 <agent-b@example.test> (账号 B)
+X-Case-Id: S41
+Date: 2026-12-08T22:40:03+00:00
+
+乙确认并发出：S41 补寄清单已受理，新箱编号 SVC-41-NEW-07 为唯一查询编号；客户交接中补充的 3 张发票联将与 12 项物料清单一并补寄。本正文由客服乙接班后逐条确认，未采用甲的未发旧稿原文。
+
+---- 本次剧本中被服务端拒绝的发送尝试（均未落库） ----
+[HTTP 403 not-owner] 交接前乙尝试发送被拒；请求 viewer=B baseVersion=1
+[HTTP 409 stale-version] 交接后甲旧页（baseVersion=1）发送被拒；请求 viewer=A baseVersion=1
+[HTTP 403 not-owner] 甲以新版本发送但已非责任人被拒；请求 viewer=A baseVersion=4

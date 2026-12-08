@@ -1,0 +1,542 @@
+{
+  "generatedAt": "2026-12-08T22:40:03.928Z",
+  "task": "175-feature-1 共享服务交接 S41",
+  "requirement": {
+    "mobileViewport": "390x844 Chromium 冷开至晚到客户资料可读，无近期输入 CLS 累计 ≤ 0.01",
+    "desktopViewport": "1024x844 可逐项读完原请求/最新回复/交接说明并继续办理",
+    "rules": [
+      "甲已领取 S41；乙有读取与写建议权限；正式答复仅当前责任人可发",
+      "交接前乙发送被拒；交接后甲旧页发送被拒（版本/责任人服务端强校验）",
+      "交接中客户来信与按发件头后续回复均归同一案件 S41 并进入服务箱",
+      "乙实际送出正文只含本人确认内容；发件人=服务地址；回执经办人=乙"
+    ]
+  },
+  "clsLimit": 0.01,
+  "checks": [
+    {
+      "name": "手机冷开：三段材料与案件状态首屏已渲染",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "手机：资料到达前显示预留骨架",
+      "pass": true,
+      "detail": "skeletonCount=1"
+    },
+    {
+      "name": "手机：晚到客户资料实际可读（姓名/新箱编号）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "手机 390×844：资料到达前 CLS 已接近 0",
+      "pass": true,
+      "detail": "cls=0"
+    },
+    {
+      "name": "手机 390×844：到资料可读累计 CLS ≤ 0.01",
+      "pass": true,
+      "detail": "cls=0 shifts=[]"
+    },
+    {
+      "name": "手机：资料到达前后回复入口（发送按钮）位置不变",
+      "pass": true,
+      "detail": "before.y=3063.95 after.y=3063.95 Δ=0"
+    },
+    {
+      "name": "手机：回复入口卡片位置不变",
+      "pass": true,
+      "detail": "Δy=0"
+    },
+    {
+      "name": "手机：读完三段材料+资料+回复入口需要滚动（距离已记录）",
+      "pass": true,
+      "detail": "readAll=2344px scrollable=2417px"
+    },
+    {
+      "name": "手机：无控制台错误",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "桌面 1024×844：累计 CLS ≤ 0.01",
+      "pass": true,
+      "detail": "cls=0"
+    },
+    {
+      "name": "桌面：资料到达前后回复入口位置不变",
+      "pass": true,
+      "detail": "Δy=0"
+    },
+    {
+      "name": "桌面逐项可读：原请求：补寄清单",
+      "pass": true,
+      "detail": "inView=true"
+    },
+    {
+      "name": "桌面逐项可读：最新回复：新箱编号",
+      "pass": true,
+      "detail": "inView=true"
+    },
+    {
+      "name": "桌面逐项可读：交接说明：继续同一案件",
+      "pass": true,
+      "detail": "inView=true"
+    },
+    {
+      "name": "桌面：乙的建议出现在建议区",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "桌面：交接中客户来信挂在 S41 时间线",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "桌面：乙确认接班后责任人显示客服乙",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "桌面：接班后接班按钮收起",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "桌面：乙发送成功，发件人是服务地址",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "桌面：回执记录经办人为乙（agent-b）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "桌面：实际正文只含乙确认的内容（与输入逐字一致）",
+      "pass": true,
+      "detail": "len=104"
+    },
+    {
+      "name": "桌面：乙正文未混入甲的未发旧稿",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "桌面：无控制台错误",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "交接前乙点发送被拒（403 not-owner）",
+      "pass": true,
+      "detail": "发送被拒绝（HTTP 403 · not-owner）：正式答复只能由当前责任人（客服甲）发送；客服乙 当前只有读取与写建议权限"
+    },
+    {
+      "name": "交接前乙被拒后无受理回执",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "交接后甲旧页点发送被拒（409 stale-version）",
+      "pass": true,
+      "detail": "发送被拒绝（HTTP 409 · stale-version）：案件已在交接中发生变更，旧页面的回复入口已失效，请刷新案件后再办理"
+    },
+    {
+      "name": "甲旧页被拒后刷新出乙为责任人",
+      "pass": true,
+      "detail": "交接已完成 · 责任人客服乙"
+    },
+    {
+      "name": "两次被拒发送均未产生正式回复",
+      "pass": true,
+      "detail": "replies=0（甲页快照 版本 v1）"
+    },
+    {
+      "name": "H3 乙接班后发送成功且发件人为服务地址",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "H3 回执经办人=乙",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "H3 乙正文逐字等于本人确认内容且不含甲旧稿",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "服务端：案件责任人=乙、版本已推进",
+      "pass": true,
+      "detail": "owner=B v=6"
+    },
+    {
+      "name": "服务端：正式回复 From=service@example.test",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "服务端：回执 handler=B/客服乙/agent-b",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "服务端：落库正文只含乙确认内容",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "服务端：甲的建议与旧稿仍可查阅且未被改写",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "后续客户按实际发件头回复进入服务箱且归属 S41",
+      "pass": true,
+      "detail": "inReplyTo=s41-r1-1796769603432254201@service.example.test"
+    },
+    {
+      "name": "交接过程中的客户来信同在 S41 服务箱",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "H3 两页面无意外控制台错误（403/409 为预期拒绝的资源日志）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[canonical] 初始样本：甲领取 S41（owner=A,v1）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[canonical] 三段必读材料齐备",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[canonical] 甲的建议与未发稿初始可查阅",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[canonical] 交接前乙尝试发送被拒",
+      "pass": true,
+      "detail": "HTTP 403 not-owner 正式答复只能由当前责任人（客服甲）发送；客服乙 当前只有读取与写建议权限"
+    },
+    {
+      "name": "[canonical] 乙可写建议",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[canonical] 交接中客户来信归入 S41",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[canonical] 乙确认接班（版本匹配）",
+      "pass": true,
+      "detail": "v3 -> v4"
+    },
+    {
+      "name": "[canonical] 交接后甲旧页（baseVersion=1）发送被拒",
+      "pass": true,
+      "detail": "HTTP 409 stale-version 案件已在交接中发生变更，旧页面的回复入口已失效，请刷新案件后再办理"
+    },
+    {
+      "name": "[canonical] 甲以新版本发送但已非责任人被拒",
+      "pass": true,
+      "detail": "HTTP 403 not-owner 正式答复只能由当前责任人（客服乙）发送；客服甲 当前只有读取与写建议权限"
+    },
+    {
+      "name": "[canonical] 乙正式发送受理",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[canonical] 实际回复发件人=服务地址",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[canonical] 实际回复收件=客户箱",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[canonical] 回执经办人=乙",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[canonical] 实际正文=乙确认内容且无甲旧稿",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[canonical] 客户按实际发件头回信到服务箱并关联 Message-ID",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "checkTotals": {
+    "passed": 54,
+    "failed": 0,
+    "total": 54
+  },
+  "viewportMetrics": {
+    "mobile-390x844": {
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "mobileEmulation": true
+      },
+      "profileDelayMsConfigured": 700,
+      "clSuntilProfileReadable": 0,
+      "clsAllIncludingRecentInput": 0,
+      "clsLimit": 0.01,
+      "clsShifts": [],
+      "clsPass": true,
+      "replyEntry": {
+        "measuredElement": "#ho-send（发送正式答复按钮；回复入口）",
+        "beforeProfileArrival": {
+          "x": 49,
+          "y": 3063.95,
+          "width": 120,
+          "height": 38,
+          "top": 3063.95,
+          "bottom": 3101.95
+        },
+        "afterProfileArrival": {
+          "x": 49,
+          "y": 3063.95,
+          "width": 120,
+          "height": 38,
+          "top": 3063.95,
+          "bottom": 3101.95
+        },
+        "viewportYDeltaPx": 0,
+        "stable": true,
+        "replyCard": {
+          "before": {
+            "x": 31,
+            "y": 2840.97,
+            "width": 328,
+            "height": 347.38,
+            "top": 2840.97,
+            "bottom": 3188.34
+          },
+          "after": {
+            "x": 31,
+            "y": 2840.97,
+            "width": 328,
+            "height": 347.38,
+            "top": 2840.97,
+            "bottom": 3188.34
+          },
+          "viewportYDeltaPx": 0
+        }
+      },
+      "simultaneouslyReadable": {
+        "beforeProfileArrival": [
+          "① 原请求：补寄清单",
+          "接班按钮"
+        ],
+        "afterProfileArrival": [
+          "① 原请求：补寄清单",
+          "接班按钮"
+        ]
+      },
+      "readingDistance": {
+        "path": [
+          {
+            "label": "原请求：补寄清单",
+            "selector": "[data-testid='ho-material-original']",
+            "scrollY": 760,
+            "viewportTopAfterScroll": 0
+          },
+          {
+            "label": "最新回复：新箱编号",
+            "selector": "[data-testid='ho-material-latest']",
+            "scrollY": 936,
+            "viewportTopAfterScroll": 0
+          },
+          {
+            "label": "交接说明：继续同一案件",
+            "selector": "[data-testid='ho-material-handover']",
+            "scrollY": 1157,
+            "viewportTopAfterScroll": 0
+          },
+          {
+            "label": "客户资料",
+            "selector": "[data-testid='ho-profile-ready']",
+            "scrollY": 2417,
+            "viewportTopAfterScroll": 147
+          },
+          {
+            "label": "回复入口",
+            "selector": "[data-testid='ho-reply-entry']",
+            "scrollY": 2417,
+            "viewportTopAfterScroll": 424
+          }
+        ],
+        "accumulatedScrollDeltaPx": 2417,
+        "scrollHeight": 3261,
+        "innerHeight": 844,
+        "readAllScrollDistancePx": 2344,
+        "maxScrollablePx": 2417
+      },
+      "consoleErrors": []
+    },
+    "desktop-1024x844": {
+      "viewport": {
+        "width": 1024,
+        "height": 844,
+        "mobileEmulation": false
+      },
+      "profileDelayMsConfigured": 700,
+      "clSuntilProfileReadable": 0,
+      "clsAllIncludingRecentInput": 0,
+      "clsLimit": 0.01,
+      "clsShifts": [],
+      "clsPass": true,
+      "replyEntry": {
+        "measuredElement": "#ho-send（发送正式答复按钮；右侧办理栏）",
+        "beforeProfileArrival": {
+          "x": 639,
+          "y": 818.38,
+          "width": 120,
+          "height": 38,
+          "top": 818.38,
+          "bottom": 856.38
+        },
+        "afterProfileArrival": {
+          "x": 639,
+          "y": 818.38,
+          "width": 120,
+          "height": 38,
+          "top": 818.38,
+          "bottom": 856.38
+        },
+        "viewportYDeltaPx": 0,
+        "replyCard": {
+          "before": {
+            "x": 621,
+            "y": 640.19,
+            "width": 372,
+            "height": 281.78,
+            "top": 640.19,
+            "bottom": 921.97
+          },
+          "after": {
+            "x": 621,
+            "y": 640.19,
+            "width": 372,
+            "height": 281.78,
+            "top": 640.19,
+            "bottom": 921.97
+          }
+        }
+      },
+      "simultaneouslyReadable": {
+        "beforeProfileArrival": [
+          "① 原请求：补寄清单",
+          "② 最新回复：新箱编号",
+          "③ 交接说明：继续同一案件",
+          "客户资料面板",
+          "回复入口卡片",
+          "发送正式答复按钮",
+          "接班按钮"
+        ],
+        "afterProfileArrival": [
+          "① 原请求：补寄清单",
+          "② 最新回复：新箱编号",
+          "③ 交接说明：继续同一案件",
+          "客户资料面板",
+          "客户资料正文",
+          "回复入口卡片",
+          "发送正式答复按钮",
+          "接班按钮"
+        ]
+      },
+      "readingDistance": {
+        "path": [
+          {
+            "label": "原请求：补寄清单",
+            "selector": "[data-testid='ho-material-original']",
+            "scrollY": 413,
+            "viewportTopAfterScroll": 0
+          },
+          {
+            "label": "最新回复：新箱编号",
+            "selector": "[data-testid='ho-material-latest']",
+            "scrollY": 567,
+            "viewportTopAfterScroll": 0
+          },
+          {
+            "label": "交接说明：继续同一案件",
+            "selector": "[data-testid='ho-material-handover']",
+            "scrollY": 720,
+            "viewportTopAfterScroll": 0
+          },
+          {
+            "label": "客户资料",
+            "selector": "[data-testid='ho-profile-ready']",
+            "scrollY": 781,
+            "viewportTopAfterScroll": 61
+          },
+          {
+            "label": "回复入口",
+            "selector": "[data-testid='ho-reply-entry']",
+            "scrollY": 933,
+            "viewportTopAfterScroll": 306
+          }
+        ],
+        "accumulatedScrollDeltaPx": 933,
+        "scrollHeight": 1777,
+        "innerHeight": 844,
+        "readAllScrollDistancePx": 676,
+        "maxScrollablePx": 933
+      },
+      "consoleErrors": []
+    },
+    "h3-final-state": {
+      "finalOwner": "B",
+      "finalVersion": 6,
+      "replies": 1,
+      "serviceInboxCount": 3,
+      "replyMessageId": "s41-r1-1796769603432254201@service.example.test",
+      "followUpMessageId": "S41-M5-1796769603515301195"
+    },
+    "canonical-delivery": {
+      "finalOwner": "B",
+      "finalVersion": 6,
+      "replyId": "S41-R1",
+      "replyMessageId": "s41-r1-1796769603858455990@service.example.test",
+      "serviceInboxCount": 3,
+      "artifactFiles": [
+        "actual-reply.json",
+        "实际回复.txt",
+        "inbox-records.json",
+        "到箱记录.txt",
+        "case-final.json"
+      ]
+    }
+  },
+  "deliveryArtifacts": {
+    "metrics": "records/handover-metrics.json",
+    "report": "records/handover-report.md",
+    "actualReplyJson": "records/handover/actual-reply.json",
+    "actualReplyText": "records/handover/实际回复.txt",
+    "inboxJson": "records/handover/inbox-records.json",
+    "inboxText": "records/handover/到箱记录.txt",
+    "caseFinal": "records/handover/case-final.json",
+    "screenshots": "records/handover/shots/",
+    "har": "records/har/ho-*.har"
+  }
+}

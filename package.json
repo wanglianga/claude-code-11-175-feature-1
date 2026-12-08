@@ -1,12 +1,13 @@
 {
   "name": "local-mail-workbench",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "type": "module",
-  "description": "本地多账号邮件工作台（修订版）：懒加载、竞态隔离、独立副本与回复边界",
+  "description": "本地多账号邮件工作台：懒加载、竞态隔离、独立副本与回复边界，新增共享服务案件 S41 两人交接（责任人强校验/旧页版本拒绝/服务地址发件/布局稳定度量）",
   "scripts": {
     "serve": "python3 server/lab.py",
-    "check": "bash tests/run.sh"
+    "check": "bash tests/run.sh",
+    "check:handover": "node tests/handover-checks.mjs"
   },
   "devDependencies": {
     "playwright": "1.65.1"

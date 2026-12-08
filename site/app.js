@@ -137,9 +137,11 @@ function renderInbox(box, payload) {
 
 function copyCard(c) {
   const cc = (c.cc || []).map((p) => addrChip(p, "cc")).join("");
+  const kindLabel = c.kind === "all" ? "回全副本"
+    : c.kind === "handover-reply" ? "S41 交接答复" : "单回副本";
   return `
   <aside class="copy-card" data-testid="copy-card" data-kind="${esc(c.kind)}" data-id="${esc(c.id)}">
-    <div><span class="badge copy">${c.kind === "all" ? "回全副本" : "单回副本"}</span>
+    <div><span class="badge copy">${kindLabel}</span>
       <strong>${esc(c.subject)}</strong></div>
     <div class="muted">回复自 ${addrChip(c.from)} · 关联原信 ${esc(c.inReplyTo)}</div>
     <div>收件：${c.to.map(addrChip).join("")}${cc ? " 抄送：" + cc : ""}</div>

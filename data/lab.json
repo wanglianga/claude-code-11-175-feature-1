@@ -5,7 +5,8 @@
     "/api/mail/A/1": 420,
     "/api/mail/A/2": 150,
     "/api/mail/B/1": 80,
-    "/api/mail/B/2": 80
+    "/api/mail/B/2": 80,
+    "/api/case/S41/profile": 700
   },
   "accounts": {
     "A": {"name": "客服甲", "address": "agent-a@example.test"},

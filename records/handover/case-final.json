@@ -1,0 +1,288 @@
+{
+  "id": "S41",
+  "title": "共享服务案件 S41 · 补寄清单",
+  "subject": "S41 补寄清单",
+  "owner": "B",
+  "version": 6,
+  "status": "handed",
+  "claimedBy": "A",
+  "materials": [
+    {
+      "key": "original",
+      "label": "原请求",
+      "title": "原请求：补寄清单",
+      "body": "客户箱 customer@example.test 发来《补寄申请》：此前补寄包裹内缺少补寄清单，要求按原订单补发完整清单（12 项物料编号与数量），并随下一批补寄件一并送达。"
+    },
+    {
+      "key": "latest",
+      "label": "最新回复",
+      "title": "最新回复：新箱编号",
+      "body": "共享服务箱已答复客户：补寄清单改用新的服务箱编号 SVC-41-NEW-07 登记，后续补寄进度与清单副本均按该编号查询；客户回信请直接发送到服务地址 service@example.test。"
+    },
+    {
+      "key": "handover",
+      "label": "交接说明",
+      "title": "交接说明：继续同一案件",
+      "body": "甲已领取 S41 并完成首轮核对，现交接给乙继续办理。交接期间客户的新来信、甲的建议与未发稿都保留在同一案件 S41 下；乙确认接班后成为当前责任人，正式答复只能由乙确认的正文、以服务地址发出，回执记录乙为经办人。"
+    }
+  ],
+  "profile": {
+    "customerName": "林女士",
+    "address": "customer@example.test",
+    "phone": "138****2046",
+    "memberNo": "C-2026-0417",
+    "caseNo": "S41",
+    "newBoxNo": "SVC-41-NEW-07",
+    "needs": [
+      "补寄清单（12 项物料）",
+      "缺 3 张发票联一并补寄"
+    ],
+    "prefer": "邮件回复到服务地址"
+  },
+  "thread": [
+    {
+      "id": "S41-T1",
+      "caseId": "S41",
+      "direction": "inbound",
+      "kind": "original-request",
+      "subject": "S41 补寄清单（原请求）",
+      "from": {
+        "id": "from",
+        "name": "客户箱",
+        "address": "customer@example.test"
+      },
+      "to": [
+        {
+          "id": "service",
+          "name": "共享服务箱",
+          "address": "service@example.test"
+        }
+      ],
+      "cc": [],
+      "text": "客服您好，我的补寄包裹里没有补寄清单，麻烦按原订单补发完整清单，并随下一批补寄件一起寄出。案件编号请记 S41。",
+      "inReplyTo": null,
+      "ts": "2026-12-06T10:12:00+08:00"
+    },
+    {
+      "id": "S41-T2",
+      "caseId": "S41",
+      "direction": "outbound",
+      "kind": "latest-reply",
+      "subject": "Re: S41 补寄清单",
+      "from": {
+        "id": "service",
+        "name": "共享服务箱",
+        "address": "service@example.test"
+      },
+      "to": [
+        {
+          "id": "from",
+          "name": "客户箱",
+          "address": "customer@example.test"
+        }
+      ],
+      "cc": [],
+      "text": "您好，S41 补寄清单已受理。清单改用新箱编号 SVC-41-NEW-07 登记，补发进度将通过该编号同步。",
+      "inReplyTo": "S41-T1",
+      "handler": "A",
+      "handlerName": "客服甲",
+      "handlerAddress": "agent-a@example.test",
+      "ts": "2026-12-06T15:40:00+08:00"
+    },
+    {
+      "id": "S41-M3-1796769603831370890",
+      "caseId": "S41",
+      "direction": "inbound",
+      "kind": "duringHandover",
+      "subject": "Re: S41 补寄清单（交接中补充）",
+      "from": {
+        "id": "from",
+        "name": "客户箱",
+        "address": "customer@example.test"
+      },
+      "to": [
+        {
+          "id": "service",
+          "name": "共享服务箱",
+          "address": "service@example.test"
+        }
+      ],
+      "cc": [],
+      "text": "客服您好，交接期间我再补充一句：原补寄清单里还缺 3 张发票联，请和清单一起补寄；新箱编号我先记 SVC-41-NEW-07，等你们正式答复确认。",
+      "inReplyTo": null,
+      "ts": "2026-12-08T22:40:03+00:00"
+    },
+    {
+      "id": "S41-R1",
+      "caseId": "S41",
+      "kind": "formal-reply",
+      "direction": "outbound",
+      "subject": "Re: S41 补寄清单",
+      "inReplyTo": "S41-M3-1796769603831370890",
+      "from": {
+        "id": "service",
+        "name": "共享服务箱",
+        "address": "service@example.test"
+      },
+      "to": [
+        {
+          "id": "from",
+          "name": "客户箱",
+          "address": "customer@example.test"
+        }
+      ],
+      "cc": [],
+      "text": "乙确认并发出：S41 补寄清单已受理，新箱编号 SVC-41-NEW-07 为唯一查询编号；客户交接中补充的 3 张发票联将与 12 项物料清单一并补寄。本正文由客服乙接班后逐条确认，未采用甲的未发旧稿原文。",
+      "handler": "B",
+      "handlerName": "客服乙",
+      "handlerAddress": "agent-b@example.test",
+      "versionAtSend": 4,
+      "messageId": "s41-r1-1796769603858455990@service.example.test",
+      "ts": "2026-12-08T22:40:03+00:00"
+    },
+    {
+      "id": "S41-M5-1796769603879685161",
+      "caseId": "S41",
+      "direction": "inbound",
+      "kind": "afterReply",
+      "subject": "Re: Re: S41 补寄清单",
+      "from": {
+        "id": "from",
+        "name": "客户箱",
+        "address": "customer@example.test"
+      },
+      "to": [
+        {
+          "id": "service",
+          "name": "共享服务箱",
+          "address": "service@example.test"
+        }
+      ],
+      "cc": [],
+      "text": "已收到 service@example.test 发来的正式答复，新箱编号 SVC-41-NEW-07 确认无误。我按实际发件头直接回复到服务地址，后续补寄进度请继续在 S41 同一案件告知。",
+      "inReplyTo": "s41-r1-1796769603858455990@service.example.test",
+      "ts": "2026-12-08T22:40:03+00:00"
+    }
+  ],
+  "suggestions": [
+    {
+      "id": "S41-S1",
+      "caseId": "S41",
+      "author": "A",
+      "authorName": "客服甲",
+      "text": "建议正式回复首行写明新箱编号 SVC-41-NEW-07，并承诺清单与发票联随补寄件一并发出；客户资料中的手机号不要写进邮件正文。",
+      "ts": "2026-12-07T09:05:00+08:00"
+    },
+    {
+      "id": "S41-S2-1796769603818597068",
+      "caseId": "S41",
+      "author": "B",
+      "authorName": "客服乙",
+      "text": "乙的建议（标准剧本）：正式回复确认新箱编号 SVC-41-NEW-07，发票联随清单一并补寄。",
+      "ts": "2026-12-08T22:40:03+00:00"
+    }
+  ],
+  "drafts": [
+    {
+      "id": "S41-D1",
+      "caseId": "S41",
+      "author": "A",
+      "authorName": "客服甲",
+      "text": "甲未发旧稿：补寄已受理，清单稍后补发，新箱编号还在核对，先不要对外承诺编号。",
+      "updatedAt": "2026-12-07T18:22:00+08:00"
+    }
+  ],
+  "replies": [
+    {
+      "id": "S41-R1",
+      "caseId": "S41",
+      "kind": "formal-reply",
+      "direction": "outbound",
+      "subject": "Re: S41 补寄清单",
+      "inReplyTo": "S41-M3-1796769603831370890",
+      "from": {
+        "id": "service",
+        "name": "共享服务箱",
+        "address": "service@example.test"
+      },
+      "to": [
+        {
+          "id": "from",
+          "name": "客户箱",
+          "address": "customer@example.test"
+        }
+      ],
+      "cc": [],
+      "text": "乙确认并发出：S41 补寄清单已受理，新箱编号 SVC-41-NEW-07 为唯一查询编号；客户交接中补充的 3 张发票联将与 12 项物料清单一并补寄。本正文由客服乙接班后逐条确认，未采用甲的未发旧稿原文。",
+      "handler": "B",
+      "handlerName": "客服乙",
+      "handlerAddress": "agent-b@example.test",
+      "versionAtSend": 4,
+      "messageId": "s41-r1-1796769603858455990@service.example.test",
+      "ts": "2026-12-08T22:40:03+00:00"
+    }
+  ],
+  "events": [
+    {
+      "type": "claimed",
+      "by": "A",
+      "at": "2026-12-06T10:20:00+08:00",
+      "note": "客服甲领取 S41，成为当前责任人"
+    },
+    {
+      "type": "customer-message",
+      "at": "2026-12-08T22:40:03+00:00",
+      "note": "客户来信归入 S41（duringHandover），进入共享服务箱"
+    },
+    {
+      "type": "takeover",
+      "from": "A",
+      "to": "B",
+      "at": "2026-12-08T22:40:03+00:00",
+      "note": "客服乙 确认接班，成为 S41 当前责任人"
+    },
+    {
+      "type": "sent",
+      "by": "B",
+      "at": "2026-12-08T22:40:03+00:00",
+      "note": "客服乙 以服务地址 service@example.test 发出正式答复（S41-R1）"
+    },
+    {
+      "type": "customer-message",
+      "at": "2026-12-08T22:40:03+00:00",
+      "note": "客户来信归入 S41（afterReply），进入共享服务箱"
+    }
+  ],
+  "actors": {
+    "A": {
+      "id": "A",
+      "name": "客服甲",
+      "address": "agent-a@example.test"
+    },
+    "B": {
+      "id": "B",
+      "name": "客服乙",
+      "address": "agent-b@example.test"
+    },
+    "service": {
+      "id": "service",
+      "name": "共享服务箱",
+      "address": "service@example.test"
+    },
+    "customer": {
+      "id": "from",
+      "name": "客户箱",
+      "address": "customer@example.test"
+    }
+  },
+  "viewer": "B",
+  "permissions": {
+    "canRead": true,
+    "canSuggest": true,
+    "canSaveDraft": true,
+    "canTakeover": false,
+    "canSend": true,
+    "isOwner": true,
+    "owner": "B"
+  }
+}

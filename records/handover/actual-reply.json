@@ -1,0 +1,94 @@
+{
+  "scenario": "S41 共享服务交接标准剧本（tests/handover-checks.mjs 自动执行）",
+  "executedAt": "2026-12-08T22:40:03.896Z",
+  "request": {
+    "viewer": "B",
+    "baseVersion": 4,
+    "text": "乙确认并发出：S41 补寄清单已受理，新箱编号 SVC-41-NEW-07 为唯一查询编号；客户交接中补充的 3 张发票联将与 12 项物料清单一并补寄。本正文由客服乙接班后逐条确认，未采用甲的未发旧稿原文。"
+  },
+  "reply": {
+    "id": "S41-R1",
+    "caseId": "S41",
+    "kind": "formal-reply",
+    "direction": "outbound",
+    "subject": "Re: S41 补寄清单",
+    "inReplyTo": "S41-M3-1796769603831370890",
+    "from": {
+      "id": "service",
+      "name": "共享服务箱",
+      "address": "service@example.test"
+    },
+    "to": [
+      {
+        "id": "from",
+        "name": "客户箱",
+        "address": "customer@example.test"
+      }
+    ],
+    "cc": [],
+    "text": "乙确认并发出：S41 补寄清单已受理，新箱编号 SVC-41-NEW-07 为唯一查询编号；客户交接中补充的 3 张发票联将与 12 项物料清单一并补寄。本正文由客服乙接班后逐条确认，未采用甲的未发旧稿原文。",
+    "handler": "B",
+    "handlerName": "客服乙",
+    "handlerAddress": "agent-b@example.test",
+    "versionAtSend": 4,
+    "messageId": "s41-r1-1796769603858455990@service.example.test",
+    "ts": "2026-12-08T22:40:03+00:00"
+  },
+  "envelopeHeaders": {
+    "From": "共享服务箱 <service@example.test>",
+    "To": "客户箱 <customer@example.test>",
+    "Cc": "",
+    "Subject": "Re: S41 补寄清单",
+    "Message-ID": "<s41-r1-1796769603858455990@service.example.test>",
+    "X-Handler": "客服乙 <agent-b@example.test> (account=B)",
+    "X-Case-Id": "S41"
+  },
+  "rejectedAttempts": [
+    {
+      "label": "交接前乙尝试发送被拒",
+      "request": {
+        "viewer": "B",
+        "text": "乙交接前试探",
+        "baseVersion": 1
+      },
+      "status": 403,
+      "response": {
+        "error": "not-owner",
+        "message": "正式答复只能由当前责任人（客服甲）发送；客服乙 当前只有读取与写建议权限",
+        "owner": "A",
+        "viewer": "B"
+      }
+    },
+    {
+      "label": "交接后甲旧页（baseVersion=1）发送被拒",
+      "request": {
+        "viewer": "A",
+        "text": "甲未发旧稿：旧页强发",
+        "baseVersion": 1
+      },
+      "status": 409,
+      "response": {
+        "error": "stale-version",
+        "message": "案件已在交接中发生变更，旧页面的回复入口已失效，请刷新案件后再办理",
+        "currentVersion": 4,
+        "baseVersion": 1,
+        "owner": "B"
+      }
+    },
+    {
+      "label": "甲以新版本发送但已非责任人被拒",
+      "request": {
+        "viewer": "A",
+        "text": "甲再发",
+        "baseVersion": 4
+      },
+      "status": 403,
+      "response": {
+        "error": "not-owner",
+        "message": "正式答复只能由当前责任人（客服乙）发送；客服甲 当前只有读取与写建议权限",
+        "owner": "B",
+        "viewer": "A"
+      }
+    }
+  ]
+}

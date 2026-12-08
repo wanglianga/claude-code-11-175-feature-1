@@ -1,9 +1,25 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-mode="mail" data-who="A">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>本地多账号邮件工作台（修订版）</title>
+<title>本地多账号邮件工作台（含共享服务交接 S41）</title>
+<script>
+// 首屏前确定模式与操作者，避免切换造成布局偏移：
+//  /                         → 主任务多账号邮箱工作台（默认甲箱）
+//  /?mode=handover&who=B    → S41 共享交接，以乙身份进入
+//  /?B                       → 兼容复现附件约定：乙入口直接进 S41 交接
+(function () {
+  var q = new URLSearchParams(location.search);
+  var mode = q.get("mode");
+  var who = q.get("who");
+  if (!mode && q.has("B")) { mode = "handover"; who = "B"; }
+  if (!mode && q.has("A")) { mode = "handover"; who = "A"; }
+  if (!mode && q.has("handover")) { mode = "handover"; }
+  document.documentElement.dataset.mode = mode || "mail";
+  document.documentElement.dataset.who = (who === "B" ? "B" : "A");
+})();
+</script>
 <style>
 *{box-sizing:border-box}
 body{font:15px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;margin:0 auto;max-width:960px;padding:20px 16px 48px;color:#182536;background:#f4f7fa}
@@ -34,36 +50,255 @@ textarea{width:100%;min-height:64px;font:inherit;padding:8px;border:1px solid #c
 dl{display:grid;grid-template-columns:96px 1fr;gap:4px 10px;margin:8px 0}
 dt{color:#5b6b7f}
 dd{margin:0}
+
+/* ============ 顶部模式导航 ============ */
+.topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.brand{font-size:18px;font-weight:700;color:#173e73}
+.mode-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.mode-tab{margin:0;border-color:#b9c8da;background:#fff;color:#33475f}
+.mode-tab.active{background:#173e73;color:#fff;border-color:#173e73}
+/* 首屏（模块脚本执行前）即按 URL 模式给出正确页签高亮，避免颜色闪烁 */
+html[data-mode="mail"] #mode-mail{background:#173e73;color:#fff;border-color:#173e73}
+html[data-mode="mail"] #mode-handover{background:#fff;color:#33475f;border-color:#b9c8da}
+html[data-mode="handover"] #mode-handover{background:#173e73;color:#fff;border-color:#173e73}
+html[data-mode="handover"] #mode-mail{background:#fff;color:#33475f;border-color:#b9c8da}
+
+/* ============ 共享服务交接 S41 ============ */
+html[data-mode="handover"] body{max-width:1120px}
+html[data-mode="handover"] #mail-workspace{display:none}
+html[data-mode="mail"] #handover-view{display:none}
+.ho{padding-top:4px}
+.ho-top{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;justify-content:space-between;margin-bottom:10px}
+.ho-title{font-size:20px;margin:0 0 2px}
+.ho-who{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ho-who-btn{margin:0;font-size:13px;padding:5px 10px;border-color:#b9c8da;background:#fff;color:#33475f}
+.ho-who-btn.active{background:#173e73;color:#fff;border-color:#173e73}
+.card{background:#fff;border:1px solid #c8d4e2;border-radius:8px;padding:14px;margin:0}
+.ho-status-card{margin-bottom:12px}
+.ho-status-line{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:14px;min-height:80px}
+@media (min-width:960px){.ho-status-line{min-height:24px}}
+.ho-status-line strong{color:#173e73}
+.badge.owner{background:#e2efe4;color:#2c7a3d}
+.badge.assistant{background:#e7eefc;color:#274b86}
+.badge.stale{background:#fde2e2;color:#a02626}
+.ho-banner{margin-top:8px;border-radius:6px;padding:8px 10px;font-size:14px;display:none}
+.ho-banner.info{display:block;background:#eef4fb;border:1px solid #b9c8da;color:#173e73}
+.ho-banner.ok{display:block;background:#e7f4ea;border:1px solid #9ccfaa;color:#1f6b33}
+.ho-banner.error{display:block;background:#fdecec;border:1px solid #e0a3a3;color:#9c2222}
+.ho-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
+.ho-main{min-width:0;display:flex;flex-direction:column;gap:12px}
+.ho-aside{min-width:0;display:flex;flex-direction:column;gap:12px}
+#handover-view aside.ho-aside{background:transparent;border:0;padding:0;margin:0}
+@media (min-width:960px){
+  .ho-grid{grid-template-columns:minmax(0,1fr) 372px}
+  .ho-aside{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;padding-right:2px}
+}
+.ho-material{border:1px solid #d5deea;border-left:4px solid #3a6ea5;border-radius:6px;padding:10px 12px;margin:8px 0;background:#fbfdff}
+.ho-material h3{font-size:15px;margin:0 0 6px;color:#173e73}
+.ho-material p{margin:4px 0;font-size:14px}
+.ho-msg{border:1px solid #d5deea;border-radius:6px;padding:9px 11px;margin:8px 0;background:#fbfdff}
+.ho-msg.inbound{border-left:4px solid #2c7a3d}
+.ho-msg.outbound{border-left:4px solid #3a6ea5}
+.ho-msg-head{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:12px;color:#5b6b7f;margin-bottom:4px}
+.ho-msg-text{white-space:pre-wrap;word-break:break-word;font-size:14px;margin:0}
+.ho-item{border:1px solid #d5deea;border-radius:6px;padding:9px 11px;margin:8px 0;background:#fbfdff}
+.ho-item-head{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:12px;color:#5b6b7f;margin-bottom:4px}
+.ho-item-text{margin:0;font-size:14px;white-space:pre-wrap;word-break:break-word}
+.ho-draft-actions{margin-top:6px}
+.ho-draft-actions button{font-size:12px;padding:3px 10px;margin:2px 4px 0 0}
+/* 晚到 / 动态区域一律预留不小于种子内容的盒位：数据到达只填充、不推动后续元素，CLS≈0 */
+#ho-profile-slot{min-height:250px}
+.profile-skeleton{display:flex;flex-direction:column;gap:10px;padding:2px 0;min-height:228px}
+.sk-line{height:14px;border-radius:4px;background:linear-gradient(90deg,#e6ecf4 25%,#f2f6fb 37%,#e6ecf4 63%);background-size:400% 100%;animation:sk-shimmer 1.4s ease infinite}
+.sk-line.w40{width:40%}.sk-line.w60{width:60%}.sk-line.w70{width:70%}.sk-line.w80{width:80%}.sk-line.w90{width:90%}
+.sk-row{display:flex;gap:10px;align-items:center}
+.sk-avatar{width:38px;height:38px;border-radius:50%;background:#e6ecf4;flex:0 0 auto}
+@keyframes sk-shimmer{0%{background-position:100% 0}100%{background-position:0 0}}
+/* 案件时间线 / 建议 / 未发稿 / 权限提示：首屏即保留种子内容高度，渲染替换不产生位移 */
+#ho-thread{min-height:410px}
+#ho-suggestions{min-height:150px}
+#ho-drafts{min-height:160px}
+#ho-perm-hint{min-height:72px}
+.ho-profile-data{font-size:13px}
+.ho-profile-data .ho-pf-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.ho-pf-avatar{width:40px;height:40px;border-radius:50%;background:#173e73;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:0 0 auto}
+.ho-pf-name{font-size:15px;font-weight:700;color:#173e73}
+.ho-pf-grid{display:grid;grid-template-columns:64px 1fr;gap:2px 8px;margin:0}
+.ho-pf-grid dt{font-size:12px;line-height:1.5}
+.ho-pf-grid dd{font-size:12.5px;line-height:1.5;min-width:0;word-break:break-all}
+.ho-pf-needs{margin:6px 0 0;padding:0;list-style:none}
+.ho-pf-needs li{font-size:12.5px;line-height:1.5;padding:1px 0}
+.ho-pf-needs li::before{content:"• ";color:#3a6ea5}
+.ho-reply-card textarea{min-height:96px}
+@media (min-width:960px){
+  /* 桌面右栏更紧凑，1024×844 下资料 + 办理入口尽量同屏可达 */
+  #ho-profile-slot{min-height:218px}
+  .profile-skeleton{min-height:200px}
+  #ho-thread{min-height:270px}
+  #ho-suggestions{min-height:100px}
+  #ho-drafts{min-height:135px}
+  #ho-perm-hint{min-height:48px}
+  .ho-reply-card textarea{min-height:72px}
+}
+.ho-receipt-card{margin-top:10px;border:1px solid #9ccfaa;border-left:4px solid #2c7a3d;border-radius:6px;padding:10px 12px;background:#f6fbf7}
+.ho-receipt-card h3{margin:0 0 6px;font-size:15px;color:#1f6b33}
+.ho-receipt-card p{margin:4px 0;font-size:13px}
+.ho-sent-body{max-height:220px;margin:6px 0 0}
+.ho-skeleton-box{min-height:96px;border:1px dashed #c8d4e2;border-radius:6px;padding:12px;color:#8494a7;font-size:13px}
+.ho-mini-h{font-size:13px;margin:10px 0 4px;color:#5b6b7f}
 </style>
 </head>
 <body>
+<header class="topbar">
+  <div class="brand">本地多账号邮件工作台</div>
+  <nav class="mode-tabs" aria-label="工作台模式">
+    <button type="button" id="mode-mail" class="mode-tab active" data-mode="mail" data-testid="mode-mail">邮箱工作台（甲箱 / 乙箱 / 客户箱 / 密送箱）</button>
+    <button type="button" id="mode-handover" class="mode-tab" data-mode="handover" data-testid="mode-handover">共享服务交接 · S41</button>
+  </nav>
+</header>
 <main id="app">
-  <h1>本地多账号邮件工作台</h1>
-  <div class="row" id="switcher"></div>
-  <p class="muted" id="whoami"></p>
-  <section id="list-panel">
-    <h2>未读清单 / 收件箱副本</h2>
-    <div id="list"><span class="empty">加载中…</span></div>
-  </section>
-  <section id="body-panel" hidden>
-    <h2 id="body-title"></h2>
-    <dl id="body-meta"></dl>
-    <article id="body-text"></article>
-    <details><summary class="muted" id="proof-summary"></summary><pre id="proof"></pre></details>
-    <div class="row">
-      <button id="btn-file">下载附件</button>
-      <span class="muted" id="file-hint"></span>
+  <div id="mail-workspace">
+    <h1>本地多账号邮件工作台</h1>
+    <div class="row" id="switcher"></div>
+    <p class="muted" id="whoami"></p>
+    <section id="list-panel">
+      <h2>未读清单 / 收件箱副本</h2>
+      <div id="list"><span class="empty">加载中…</span></div>
+    </section>
+    <section id="body-panel" hidden>
+      <h2 id="body-title"></h2>
+      <dl id="body-meta"></dl>
+      <article id="body-text"></article>
+      <details><summary class="muted" id="proof-summary"></summary><pre id="proof"></pre></details>
+      <div class="row">
+        <button id="btn-file">下载附件</button>
+        <span class="muted" id="file-hint"></span>
+      </div>
+      <h2>回复</h2>
+      <textarea id="reply-text" placeholder="回复内容（虚构样本）"></textarea>
+      <div class="row">
+        <button id="btn-reply">单回（仅原发件人）</button>
+        <button id="btn-reply-all" class="primary">回全（公开地址，排除本账号）</button>
+      </div>
+      <div class="muted" id="reply-preview"></div>
+    </section>
+    <section id="receipt-panel" hidden><div id="receipt"></div></section>
+  </div>
+
+  <!-- ================= 共享服务交接 S41 ================= -->
+  <section id="handover-view" class="ho" aria-label="共享服务交接案件 S41">
+    <div class="ho-top">
+      <div>
+        <h1 class="ho-title">共享服务箱 · 案件 S41 交接</h1>
+        <p class="muted" style="margin:0">虚构样本（*.example.test）。正式答复发件人固定为
+          <span class="addr">service@example.test</span>；每个操作者仍使用主任务中自己的账号与邮箱。</p>
+      </div>
+      <div class="ho-who" role="group" aria-label="以哪个操作者账号办理">
+        <span class="muted">当前操作者：</span>
+        <button type="button" class="ho-who-btn" data-who="A" data-testid="ho-who-A">客服甲 · agent-a@example.test</button>
+        <button type="button" class="ho-who-btn" data-who="B" data-testid="ho-who-B">客服乙 · agent-b@example.test</button>
+      </div>
     </div>
-    <h2>回复</h2>
-    <textarea id="reply-text" placeholder="回复内容（虚构样本）"></textarea>
-    <div class="row">
-      <button id="btn-reply">单回（仅原发件人）</button>
-      <button id="btn-reply-all" class="primary">回全（公开地址，排除本账号）</button>
+
+    <section class="card ho-status-card" data-testid="ho-status-card">
+      <div class="ho-status-line">
+        <span>案件状态：<strong id="ho-status" data-testid="ho-status">交接中 · 办理中</strong></span>
+        <span>当前责任人：<strong id="ho-owner" data-testid="ho-owner">客服甲</strong></span>
+        <span class="muted" id="ho-version" data-testid="ho-version">版本 v1</span>
+        <span class="badge assistant" id="ho-perm-badge" data-testid="ho-perm-badge">客服乙 · 读取 + 写建议</span>
+      </div>
+      <p class="muted" id="ho-perm-hint" style="margin:6px 0 2px">当前责任人是客服甲。你可阅读全部材料、查看其建议与未发稿、提交自己的建议；确认接班前，正式发送会被服务端拒绝（403）。</p>
+      <div class="row">
+        <button type="button" id="ho-refresh" data-testid="ho-refresh">刷新案件状态</button>
+        <button type="button" id="ho-takeover" class="primary" data-testid="ho-takeover">乙确认接班</button>
+        <button type="button" id="ho-customer-mid" data-testid="ho-customer-mid">演练：客户交接中来信</button>
+        <button type="button" id="ho-customer-reply" data-testid="ho-customer-reply">演练：客户按发件头回复</button>
+      </div>
+      <div class="ho-banner" id="ho-banner" data-testid="ho-banner" role="status" aria-live="polite"></div>
+    </section>
+
+    <div class="ho-grid">
+      <div class="ho-main">
+        <section class="card" aria-labelledby="ho-materials-h">
+          <h2 id="ho-materials-h">交接必读材料（可逐项读完）</h2>
+          <article class="ho-material" data-testid="ho-material-original" data-key="original">
+            <h3>① 原请求：补寄清单</h3>
+            <p>客户箱 <span class="addr">customer@example.test</span> 发来《补寄申请》：此前补寄包裹内缺少补寄清单，要求按原订单补发完整清单（12 项物料编号与数量），并随下一批补寄件一并送达。</p>
+            <p class="muted" style="margin-bottom:0">归属案件 S41 · 甲已领取（claim）</p>
+          </article>
+          <article class="ho-material" data-testid="ho-material-latest" data-key="latest">
+            <h3>② 最新回复：新箱编号</h3>
+            <p>共享服务箱已答复客户：补寄清单改用新的服务箱编号 <strong>SVC-41-NEW-07</strong> 登记，后续补寄进度与清单副本均按该编号查询；客户回信请直接发到服务地址 <span class="addr">service@example.test</span>。</p>
+            <p class="muted" style="margin-bottom:0">该封由服务地址发出，回执经办人记录为客服甲</p>
+          </article>
+          <article class="ho-material" data-testid="ho-material-handover" data-key="handover">
+            <h3>③ 交接说明：继续同一案件</h3>
+            <p>甲已领取 S41 并完成首轮核对，现交接给乙继续办理。交接期间客户的新来信、甲的建议与未发稿都保留在同一案件 S41 下；乙确认接班后成为当前责任人，正式答复只能由乙<strong>本人确认的正文</strong>、以服务地址发出，回执记录乙为经办人。</p>
+          </article>
+        </section>
+
+        <section class="card" aria-labelledby="ho-thread-h">
+          <h2 id="ho-thread-h">案件时间线 / 共享服务箱到箱</h2>
+          <div id="ho-thread" data-testid="ho-thread">
+            <div class="ho-skeleton-box" data-testid="ho-thread-skeleton">案件时间线加载中…</div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="ho-suggest-h">
+          <h2 id="ho-suggest-h">建议（甲、乙均可写；仅供当前责任人参考）</h2>
+          <div id="ho-suggestions" data-testid="ho-suggestions">
+            <div class="ho-skeleton-box" data-testid="ho-suggestions-skeleton">建议加载中…</div>
+          </div>
+          <div class="row" style="margin-top:8px">
+            <input id="ho-suggest-text" data-testid="ho-suggest-input" maxlength="500"
+                   placeholder="写一条交接建议（不会自动并入正式答复）" style="flex:1;min-width:220px">
+            <button type="button" id="ho-suggest-send" data-testid="ho-suggest-send">提交建议</button>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="ho-draft-h">
+          <h2 id="ho-draft-h">未发稿（可查阅、可载入，不会自动发送）</h2>
+          <div id="ho-drafts" data-testid="ho-drafts">
+            <div class="ho-skeleton-box" data-testid="ho-drafts-skeleton">未发稿加载中…</div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="ho-aside">
+        <section class="card ho-profile-card" data-testid="ho-profile" aria-labelledby="ho-profile-h">
+          <h2 id="ho-profile-h" style="margin-top:0">客户资料 <span class="muted" id="ho-profile-state" data-testid="ho-profile-state">（晚到加载中…）</span></h2>
+          <div id="ho-profile-slot" data-testid="ho-profile-slot" aria-busy="true">
+            <div class="profile-skeleton" data-testid="ho-profile-skeleton">
+              <div class="sk-row"><div class="sk-avatar"></div><div style="flex:1"><div class="sk-line w60"></div><div class="sk-line w40" style="margin-top:8px"></div></div></div>
+              <div class="sk-line w90"></div>
+              <div class="sk-line w80"></div>
+              <div class="sk-line w70"></div>
+              <div class="sk-line w80"></div>
+              <div class="sk-line w60"></div>
+              <div class="sk-line w70"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card ho-reply-card" data-testid="ho-reply-entry" aria-labelledby="ho-reply-h">
+          <h2 id="ho-reply-h" style="margin-top:0">正式答复入口</h2>
+          <p class="muted" id="ho-reply-meta" style="margin:0 0 6px">
+            实际发件头：共享服务箱 &lt;service@example.test&gt;；收件：客户箱 &lt;customer@example.test&gt;
+          </p>
+          <textarea id="ho-text" data-testid="ho-reply-text"
+            placeholder="在此填写你本人确认要发出的正文。甲的建议与未发稿仅供查阅，不会自动并入。"></textarea>
+          <div class="row">
+            <button type="button" id="ho-send" class="primary" data-testid="ho-send">发送正式答复</button>
+            <button type="button" id="ho-draft-save" data-testid="ho-draft-save">存为我的未发稿</button>
+          </div>
+          <p class="muted" style="margin:6px 0 0">服务端强校验：仅当前责任人可发送；旧页面携带的案件版本过期将被拒绝（409），非责任人发送被拒绝（403）。</p>
+          <div id="ho-receipt" data-testid="ho-receipt"></div>
+        </section>
+      </aside>
     </div>
-    <div class="muted" id="reply-preview"></div>
   </section>
-  <section id="receipt-panel" hidden><div id="receipt"></div></section>
 </main>
 <script type="module" src="/app.js"></script>
+<script type="module" src="/handover.js"></script>
 </body>
 </html>

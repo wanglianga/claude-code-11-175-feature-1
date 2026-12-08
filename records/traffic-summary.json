@@ -3,17 +3,22 @@
   "coldOpen": {
     "邮件资料字节数": 845,
     "上限24KiB": 24576,
-    "HTML字节": 3326,
-    "脚本字节": 12084,
+    "HTML字节": 19056,
+    "脚本字节": 12170,
     "requests": [
       {
         "url": "/",
-        "bytes": 3326,
+        "bytes": 19056,
         "status": 200
       },
       {
         "url": "/app.js",
-        "bytes": 12084,
+        "bytes": 12170,
+        "status": 200
+      },
+      {
+        "url": "/handover.js",
+        "bytes": 17157,
         "status": 200
       },
       {
@@ -29,8 +34,13 @@
     ]
   },
   "onlyFirst": {
-    "冷开基线后增量字节": 15190,
+    "冷开基线后增量字节": 32347,
     "增量请求": [
+      {
+        "url": "/handover.js",
+        "bytes": 17157,
+        "status": 200
+      },
       {
         "url": "/api/mail/A/1",
         "bytes": 14856,
@@ -90,6 +100,11 @@
       }
     ],
     "再开第二封后的全部增量": [
+      {
+        "url": "/handover.js",
+        "bytes": 17157,
+        "status": 200
+      },
       {
         "url": "/api/mail/A/1",
         "bytes": 14856,
